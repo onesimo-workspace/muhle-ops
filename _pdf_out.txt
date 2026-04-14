@@ -1,0 +1,394 @@
+﻿pages 10
+---PAGE 1 ---
+Applications Development Project 3 ûADPA301   
+Software Requirements Specification (SRS) û Increment 1   
+   
+I have read, understood and agree to the contents of this document. I accept full 
+responsibility for any errors and omissions in this document.   
+   
+Group number: 29__________________      Group name:  CTRL ALT  
+ELITE_______________________   
+ 
+No. Reg No First Name Surname Sign Meetings Held Number Attended 
+1 22229314 Sihawukele Zondo S.Z 1 0 
+2 22235336 Nhlakanipho Ngubane N.N 1 0 
+3 22260826 Thabiso Nxumalo T.N 1 0 
+4 22261513 Minenhle Ntanzi M.N 1 0 
+5 22353538 Thandolwethu Gumede T.G 1 1 
+6 22358958 Nokuphiwa Chonco N.C 1 0 
+7 22358975 Nhlakanipho Mqadi N.M 1 0 
+8 22372870 Sbonelo Mntambo S.M 1 0 
+9 22431287 Asanda Duma A.D 1 1 
+10 22431852 Onesimo Dayeli O.D 1 1 
+Business Domain   Construction Project Management and Operational Resource 
+Control  
+  
+Business name    Muhle Building  
+Contact Person    Zinhle Mbalo  
+Contact number    084 425 3392  
+Email address    Zmbalo@muhle.co.za  
+ 
+ 
+---PAGE 2 ---
+Contents  
+1. Executive summary 
+........................................................................................................................ 3  
+2. Business use cases (List all Business use cases in sequence) 
+......................................................... 3  
+3. Use case description (Only describe Semester 1 Increment 1 use cases) 
+....................................... 4  
+4. User Manual 
+................................................................................................................................... 4  
+5. Minutes of meeting 
+......................................................................................................................... 4  
+  
+     
+---PAGE 3 ---
+ 
+1. Executive Summary 
+MuhleOps is a reliable, online Construction Project and Resource Management System 
+designed to meet the operational and financial management requirements of Muhle Building. 
+The system aims to centralize and digitize essential business processes such as project 
+initiation, budget distribution, task scheduling, material inventory oversight, and procurement. 
+The platform offers immediate insight into project performance and cost management across 
+various construction sites by substituting manual spreadsheets and disjointed communication 
+methods. 
+1. Business processes (List all Business processes for the project)   
+ 
+No Business 
+Process Use Case Sem/Inc Brief Description Assigned To Completed 
+1 
+Project 
+Request 
+Initiation 
+Submit 
+Project 
+Inquiry 
+1/1 
+Client submits 
+scope, location, and 
+the budget of the 
+project in the system 
+Asanda Duma Yes 
+2 
+Technical 
+Feasibility & 
+Site Survey 
+Conduct 
+Site Survey 1/1 
+Engineers visit the 
+site to check terrain, 
+soil, and utility 
+access. 
+Thandolwethu 
+Gumede Yes 
+3 Internal Cost 
+Estimation (QS) 
+Generate 
+Internal 
+BOQ 
+1/1 
+The Quantity 
+Surveyor creates a 
+list of materials and 
+labour costs. 
+Onesimo 
+Dayeli Yes 
+4 
+Resource 
+Capacity 
+Planning 
+Match 
+Internal 
+Teams 
+1/1 
+The system checks 
+availability of crews, 
+machinery, and 
+managers. 
+XXX YYY Yes 
+5 
+Quotation 
+Issuance & 
+Approval 
+Finalize 
+Service 
+Agreement 
+1/1 
+System shows the 
+cost; client signs 
+digitally to authorize 
+start. 
+XXX YYY Yes 
+6 
+Procurement & 
+Material 
+Staging 
+Execute 
+Purchase 
+Orders 
+1/1 
+The supply chain 
+team orders long-
+lead materials for 
+the site. 
+XXX YYY Yes 
+---PAGE 4 ---
+No Business 
+Process Use Case Sem/Inc Brief Description Assigned To Completed 
+7 
+Mobilization & 
+Site 
+Establishment 
+Dispatch 
+Equipment 
+& Crew 
+1/1 
+Crews move 
+equipment to site 
+and set up 
+temporary offices. 
+XXX YYY Yes 
+8 
+Construction & 
+Milestone 
+Tracking 
+Update Site 
+Progress 1/1 
+Work is executed 
+while the system 
+tracks "Actual vs. 
+Estimated" costs. 
+XXX YYY Yes 
+9 
+Integrated 
+Quality Control 
+(QC) 
+Update Site 
+Progress 1/2 
+Officers perform 
+"Hold Point" checks 
+against ISO/building 
+standards. 
+XXX YYY Yes 
+10 Quality Control  Incident 
+Response  1/2  
+A high-priority flow 
+triggered by an 
+onsite accident; it 
+halts work, notifies 
+emergency 
+services, and locks 
+the site log for a 
+forensic safety 
+review.  
+ XXX YYY  Yes 
+11 Quality Control  Resolve  
+site error  1/2  
+When a æHold PointÆ 
+fails, this process 
+identifies the error, 
+and assigns 
+corrective tasks 
+before work 
+resumes 
+xxx   Yes 
+12 
+Snagging & 
+Remedial 
+Works 
+Perform  
+Safety  
+Audit 
+1/1 
+Internal walkthrough 
+to fix minor defects 
+before client 
+viewing. 
+XXX YYY Yes 
+13 Financial 
+Reconciliation 
+Process 
+Milestone 
+Payment 
+1/1 
+Client triggers 
+payment upon 
+digital sign-off of a 
+completed phase. 
+XXX YYY Yes 
+14 Closure & 
+Handover 
+Issue 
+Completion 
+Cert 
+1/1 Final walk-through is 
+conducted, the 
+XXX YYY Yes 
+---PAGE 5 ---
+No Business 
+Process Use Case Sem/Inc Brief Description Assigned To Completed 
+system completes 
+the project.  
+ 
+1. Use case description (Only describe Semester 1 Increment 1 use cases)   
+Use case 01: Submit Project Inquiry 
+Field Description 
+Use case 
+number 01 
+Use case name Submit Project Inquiry 
+Brief description A client submits a formal request for a construction project through the 
+system portal. 
+Triggering event Client accesses the company portal to fulfil a construction need. 
+Actor(s) Client 
+Preconditions Client is registered and logged into the system. 
+Flow of activities 
+1. Define project scope and physical location. 
+2. Upload architectural sketches or site photos. 
+3. Specify a budget and desired deadline. 
+4. Submit inquiry for internal technical review. 
+Use Case 02: Conduct Site Survey 
+Field Description 
+Use case 
+number 02 
+---PAGE 6 ---
+Field Description 
+Use case name Conduct Site Survey 
+Brief description Engineer performs physical on-site verification to assess terrain and 
+utilities. 
+Triggering event Project Inquiry (UC 01) is flagged as "Feasibility Pending. " 
+Actor(s) Internal Engineer 
+Preconditions Inquiry submitted; site access permissions granted by the client. 
+Flow of activities 
+1. Inspect physical terrain and evaluate existing infrastructure. 
+2. Document soil conditions and identify utility access points. 
+3. Upload survey report and photos to the portal. 
+4. Flag technical risks for the Quantity Surveyor. 
+Use Case 03: Generate Internal BOQ 
+Field Description 
+Use case number 03 
+Use case name Generate Internal BOQ 
+Brief description The Quantity Surveyor calculates detailed costs based on internal rates. 
+Triggering event Site survey report is approved. 
+Actor(s) Quantity Surveyor (QS) 
+Preconditions Valid site survey and technical requirements are in the system. 
+Flow of activities 
+1. Extract material requirements from technical specs. 
+2. Apply internal labour and machinery rates. 
+3. Calculate overheads and contingency margins. 
+4. Generate the final fixed-price quotation. 
+Use Case 04: Match Internal Teams 
+Field Description 
+Use case number 04 
+Use case name Match Internal Teams 
+---PAGE 7 ---
+Field Description 
+Brief description The system assigns available internal crews and machinery to the project. 
+Triggering event Internal BOQ and project timeline are finalized. 
+Actor(s) Resource Manager / System 
+Preconditions Project is in "Drafting" stage; Resource Matrix is updated. 
+Flow of activities 
+1. Query availability of managers and specialized crews. 
+2. Check machinery schedule. 
+3. Assign personnel based on skill rating and location. 
+4. Reserve resources in the company calendar. 
+Use Case 05: Finalize Service Agreement 
+Field Description 
+Use case number 05 
+Use case name Finalize Service Agreement 
+Brief description Generation and digital signing of the formal service agreement. 
+Triggering event Client accepts the fixed-price quotation. 
+Actor(s) Client, Project Manager 
+Preconditions Quotation and resource allocation are finalized. 
+Flow of activities 
+1. System generates a digital contract with milestones and payment terms. 
+2. Include legal warranties and project scope. 
+3. Client reviews and signs the agreement digitally. 
+4. Work is authorized to begin in the system. 
+Use Case 07: Execute Purchase Order 
+Field Description 
+Use case number 07 
+Use case name Execute Purchase Order 
+Brief description Procurement of materials from approved suppliers against the budget. 
+Triggering event Contract is signed and mobilization phase begins. 
+---PAGE 8 ---
+Field Description 
+Actor(s) Procurement Officer 
+Preconditions Approved BOQ exists; project funds are released. 
+Flow of activities 
+1. Select materials from the approved supplier list. 
+2. Generate PO based on BOQ quantities. 
+3. Obtain digital authorization for high-value orders. 
+4. Send PO to supplier and track delivery dates. 
+Use Case 08: Dispatch Equipment & Crew 
+Field Description 
+Use case number 08 
+Use case name Dispatch Equipment & Crew 
+Brief description Logistics of moving machinery and site offices to the physical site. 
+Triggering event Project mobilization date is reached. 
+Actor(s) Logistics Coordinator 
+Preconditions Crew assigned (UC 04) and machinery reserved. 
+Flow of activities 
+1. Schedule transport for internal heavy machinery. 
+2. Setup temporary site office and power connections 
+3. Deploy internal crews to the location 
+4. Confirm site establishment completion in the system. 
+Use Case 09: Update Site Progress 
+Field Description 
+Use case number 09 
+Use case name Update Site Progress 
+Brief description Real-time reporting of physical work completed on the site. 
+Triggering event Daily completion of tasks or milestone reached. 
+Actor(s) Site Manager 
+Preconditions Project execution is active; Site Manager is on-site. 
+---PAGE 9 ---
+Field Description 
+Flow of activities 
+1. Log completed tasks against the project schedule. 
+2. Upload timestamped and geolocated progress photos. 
+3. Note any delays or change requirements. 
+4. Notify the client of milestone completion. 
+Use Case 13: Process Milestone Payment 
+Field Description 
+Use case number 13 
+Use case name Process Milestone Payment 
+Brief description Financial transaction triggered after client approval of a phase. 
+Triggering event Digital sign-off of a completed project milestone. 
+Actor(s) Client, Finance Officer 
+Preconditions Progress update (UC 09) verified by the client. 
+Flow of activities 
+1. System generates a milestone invoice. 
+2. Client reviews work and triggers payment through the portal. 
+3. System verifies payment receipt. 
+4. Funds are allocated to the project balance. 
+Use Case 14: Issue Completion Cert 
+Field Description 
+Use case number 14 
+Use case name Issue Completion Cert 
+Brief description Formal closure of the project and handover of assets. 
+Triggering event Final walk-through snag list is clear. 
+Actor(s) Project Manager, Client 
+Preconditions All project phases completed and payments settled. 
+Flow of activities 
+1. Perform final inspection with the client. 
+2. Verify all snags are resolved. 
+---PAGE 10 ---
+Field Description 
+3. System generates a Certificate of Completion 
+4. Handover keys and digital assets to the client. 
+ 
+2. User Manual   
+2.1 Access detail û you are required to setup the URL using the year and Group eg.  
+https://2021GRP01.azurewebsites.net   
+2.2 Provide the URL and login details for each role   
+2.3 Usage of the business use cases only   
+NB. This section is only required in the final submission prior to the presentation.   
+3. Minutes of meeting    
+3.1 Date and time of meeting    
+3.2 Duration of meeting   
+3.3 Attendance û Present / Absent   
+3.4 Minutes   
+3.4.1 Decision taken, responsible person(s)   
+3.4.2 Allocation of tasks, responsible person(s)   
+3.4.3 Issues / challenges identified û how to be resolved.   
+3.5 Signatures   

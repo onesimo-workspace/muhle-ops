@@ -1,0 +1,292 @@
+name: Azure Deployment Pipeline
+
+# Trigger on push to main and pull requests
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  AZURE_APP_NAME: 2026GRP29
+  AZURE_RESOURCE_GROUP: muhle-ops-rg
+  AZURE_LOCATION: eastus
+  NODE_VERSION: '20'
+  BUN_VERSION: '1.0'
+
+jobs:
+  # =========================================================================
+  # BUILD & TEST
+  # =========================================================================
+  build:
+    runs-on: ubuntu-latest
+    name: Build & Test
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: npm install
+        # Alternative: bun install (if project uses bun)
+        # run: bun install
+
+      - name: Run linter
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Run tests
+        run: npm run test
+        continue-on-error: true
+
+      - name: Build project
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
+          VITE_AUTH_PROVIDER: supabase
+          VITE_ENVIRONMENT: production
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: dist
+          path: dist/
+          retention-days: 5
+
+  # =========================================================================
+  # SECURITY SCANNING (Optional)
+  # =========================================================================
+  security:
+    runs-on: ubuntu-latest
+    name: Security Scan
+    continue-on-error: true
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+
+      - name: Upload Trivy results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v2
+        with:
+          sarif_file: 'trivy-results.sarif'
+
+  # =========================================================================
+  # DEPLOY TO STAGING
+  # =========================================================================
+  deploy-staging:
+    needs: build
+    runs-on: ubuntu-latest
+    name: Deploy to Staging
+    environment: staging
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v3
+        with:
+          name: dist
+          path: dist/
+
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Deploy to Azure App Service (Staging)
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name: ${{ env.AZURE_APP_NAME }}-staging
+          package: dist/
+          publish-profile: ${{ secrets.AZURE_PUBLISH_PROFILE_STAGING }}
+
+      - name: Smoke Test
+        run: |
+          echo "Testing staging deployment at https://${{ env.AZURE_APP_NAME }}-staging.azurewebsites.net"
+          curl -f "https://${{ env.AZURE_APP_NAME }}-staging.azurewebsites.net" || exit 1
+
+      - name: Comment on Pull Request
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v6
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '✅ Deployed to staging: https://${{ env.AZURE_APP_NAME }}-staging.azurewebsites.net'
+            })
+
+  # =========================================================================
+  # DEPLOY TO PRODUCTION
+  # =========================================================================
+  deploy-production:
+    needs: build
+    runs-on: ubuntu-latest
+    name: Deploy to Production
+    environment: production
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v3
+        with:
+          name: dist
+          path: dist/
+
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Print deployment info
+        run: |
+          echo "Deploying to: ${{ env.AZURE_APP_NAME }}.azurewebsites.net"
+          echo "Resource Group: ${{ env.AZURE_RESOURCE_GROUP }}"
+          echo "Region: ${{ env.AZURE_LOCATION }}"
+          echo "Branch: main"
+
+      - name: Deploy to Azure App Service (Production)
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name: ${{ env.AZURE_APP_NAME }}
+          package: dist/
+          publish-profile: ${{ secrets.AZURE_PUBLISH_PROFILE }}
+
+      - name: Azure App Service Settings
+        uses: azure/appservice-settings@v1
+        with:
+          app-name: ${{ env.AZURE_APP_NAME }}
+          app-settings-json: |
+            [
+              {
+                "name": "VITE_SUPABASE_URL",
+                "value": "${{ secrets.VITE_SUPABASE_URL }}"
+              },
+              {
+                "name": "VITE_SUPABASE_PUBLISHABLE_KEY",
+                "value": "${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}"
+              },
+              {
+                "name": "NODE_ENV",
+                "value": "production"
+              },
+              {
+                "name": "WEBSITE_RUN_FROM_PACKAGE",
+                "value": "1"
+              }
+            ]
+          connection-strings-json: |
+            [
+              {
+                "name": "DefaultConnection",
+                "value": "${{ secrets.AZURE_SQL_CONNECTION_STRING }}",
+                "type": "SQLServer"
+              }
+            ]
+
+      - name: Smoke Test
+        run: |
+          echo "Testing production deployment..."
+          curl -f "https://${{ env.AZURE_APP_NAME }}.azurewebsites.net" || exit 1
+          echo "✅ Production deployment successful"
+
+      - name: Create Release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: v${{ github.run_number }}
+          release_name: Release ${{ github.run_number }}
+          body: |
+            Deployed to Production: https://${{ env.AZURE_APP_NAME }}.azurewebsites.net
+            
+            Build: ${{ github.run_id }}
+            Commit: ${{ github.sha }}
+            Author: ${{ github.actor }}
+          draft: false
+          prerelease: false
+
+      - name: Notify Slack (Success)
+        if: success()
+        uses: slackapi/slack-github-action@v1
+        with:
+          webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
+          payload: |
+            {
+              "text": "🚀 MuhleOps Production Deployment Successful",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Production Deployment Successful* ✅\n*URL*: https://${{ env.AZURE_APP_NAME }}.azurewebsites.net\n*Environment*: Production (eastus)\n*Build*: #${{ github.run_number }}\n*Author*: ${{ github.actor }}"
+                  }
+                }
+              ]
+            }
+
+      - name: Notify Slack (Failure)
+        if: failure()
+        uses: slackapi/slack-github-action@v1
+        with:
+          webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
+          payload: |
+            {
+              "text": "🚨 MuhleOps Production Deployment Failed",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Production Deployment Failed* ❌\n*Environment*: Production (eastus)\n*Build*: #${{ github.run_number }}\n*Author*: ${{ github.actor }}\n*Details*: Check GitHub Actions"
+                  }
+                }
+              ]
+            }
+
+  # =========================================================================
+  # NOTIFY & MONITOR
+  # =========================================================================
+  notify:
+    needs: [build]
+    runs-on: ubuntu-latest
+    name: Notify Build Status
+    if: always()
+    
+    steps:
+      - name: Determine status
+        run: |
+          if [ "${{ needs.build.result }}" == "success" ]; then
+            echo "BUILD_STATUS=✅ Build successful" >> $GITHUB_ENV
+          else
+            echo "BUILD_STATUS=❌ Build failed" >> $GITHUB_ENV
+          fi
+
+      - name: Notify Teams (Optional)
+        if: always()
+        uses: jdcargile/ms-teams-notification@v1.3
+        with:
+          github-token: ${{ github.token }}
+          ms-teams-webhook-uri: ${{ secrets.MS_TEAMS_WEBHOOK_URL }}
+          notification-color: ${{ needs.build.result == 'success' && '28a745' || 'dc3545' }}
