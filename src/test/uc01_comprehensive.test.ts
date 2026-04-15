@@ -7,7 +7,7 @@ import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { BrowserRouter } from "react-router-dom";
-import { testDataFactories, createMockSupabaseClient } from "@test/test-utils";
+import { testDataFactories, createMockSupabaseClient } from "@/test/test-utils";
 
 /**
  * Mock setup for all UC01 tests
